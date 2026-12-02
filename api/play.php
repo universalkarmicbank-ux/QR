@@ -54,12 +54,12 @@ if (!$rl['allowed']) {
     ], 429);
 }
 
-// 3. Session-based participation lock
-if (!empty($_SESSION['has_played'])) {
+// 3. Session & Device Cookie participation lock (persists even after browser restart)
+if (!empty($_SESSION['has_played']) || !empty($_COOKIE['tz_kochi_played'])) {
     json_response([
         'ok'             => false,
         'already_played' => true,
-        'error'          => 'You have already unlocked your scratch card on this device! One entry per participant.',
+        'error'          => 'You have already participated on this device! Only one entry per person is allowed.',
     ], 409);
 }
 
@@ -246,8 +246,16 @@ try {
 
     $pdo->commit();
 
-    // Lock session so same browser session cannot replay
+    // Lock session + set 30-day HttpOnly device cookie so closing/reopening browser cannot replay
     $_SESSION['has_played'] = true;
+    $secureCookie = !empty(app_config()['app']['force_https']) || is_https_request();
+    setcookie('tz_kochi_played', hash('sha256', $code . '|' . $whatsapp), [
+        'expires'  => time() + (30 * 86400),
+        'path'     => '/',
+        'secure'   => $secureCookie,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 
     $validityShort = format_validity_range($validFrom, $validTo, false);
     $validityFull  = format_validity_range($validFrom, $validTo, true);

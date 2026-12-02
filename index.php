@@ -32,7 +32,7 @@ $scratchSub    = $settings['scratch_subtext'] ?? 'Swipe to reveal your Kochi sur
 $foilPrimary   = preg_match('/^#[0-9a-fA-F]{6}$/', $settings['scratch_foil_primary'] ?? '') ? $settings['scratch_foil_primary'] : '#d4a64a';
 $foilSecondary = preg_match('/^#[0-9a-fA-F]{6}$/', $settings['scratch_foil_secondary'] ?? '') ? $settings['scratch_foil_secondary'] : '#f5d782';
 $cardBg        = preg_match('/^#[0-9a-fA-F]{6}$/', $settings['scratch_card_bg'] ?? '') ? $settings['scratch_card_bg'] : '#0a3d42';
-$alreadyPlayed = !empty($_SESSION['has_played']);
+$alreadyPlayed = !empty($_SESSION['has_played']) || !empty($_COOKIE['tz_kochi_played']);
 
 // Strict Auto-Verify Instagram DM Token Mode
 $requireIgToken = (($settings['require_ig_token'] ?? '0') === '1');

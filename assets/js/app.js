@@ -8,6 +8,7 @@
     const cfg = window.TECHZO_CONFIG || {};
     const WAIT_SECONDS = Number(cfg.waitSeconds || 10);
     const STORAGE_KEY_FOLLOW_TS = 'tz_kochi_follow_clicked_at';
+    const STORAGE_KEY_PLAYED = 'tz_kochi_played_v1';
 
     /* ======================================================================
        1. KOCHI LOADING ANIMATION (0% -> 100%, Net Lift + Wave Wipe)
@@ -257,7 +258,13 @@
                     return;
                 }
 
-                // Success: transition to scratch card!
+                // Success: persist device lock in localStorage & transition to scratch card!
+                try {
+                    localStorage.setItem(STORAGE_KEY_PLAYED, JSON.stringify({
+                        code: json.reward && json.reward.code ? json.reward.code : '',
+                        at: Date.now(),
+                    }));
+                } catch {}
                 showScratchCard(json.reward);
             } catch (err) {
                 showAlert('Network error. Please check your connection and try again.');
@@ -371,6 +378,26 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         runKochiLoader();
+
+        // Client-side persistent device lock (complements server session + 30-day cookie + DB unique checks)
+        try {
+            const playedRaw = localStorage.getItem(STORAGE_KEY_PLAYED);
+            const stepRules = document.getElementById('step-rules');
+            if (playedRaw && stepRules) {
+                const played = JSON.parse(playedRaw);
+                const codeNote = played && played.code
+                    ? `<p style="margin-top:10px;">Your saved code: <strong style="color:#f3d27a; letter-spacing:0.08em;">${played.code}</strong></p>`
+                    : '';
+                stepRules.className = 'card card-closed';
+                stepRules.innerHTML =
+                    '<div class="closed-icon" aria-hidden="true">🎉</div>' +
+                    '<h2>Already Participated!</h2>' +
+                    '<p>You have already participated on this device. Only one scratch card per person is allowed.</p>' +
+                    codeNote;
+                return;
+            }
+        } catch {}
+
         initRulesAndForm();
 
         // Smart Instagram DM button: mobile opens ig.me with ?text=KOCHI pre-filled; desktop opens profile + copies keyword
