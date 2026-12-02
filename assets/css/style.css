@@ -581,6 +581,23 @@ body.is-loading {
     box-shadow: none !important;
 }
 
+.field-hint-warn {
+    display: block;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(243, 210, 122, 0.12);
+    border: 1px solid rgba(243, 210, 122, 0.34);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--gold-300);
+}
+
+.field-hint-warn span[lang="ml"] {
+    font-family: var(--font-ml);
+    color: var(--cream-100);
+}
+
 .field-error {
     display: block;
     min-height: 16px;

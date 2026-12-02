@@ -409,6 +409,10 @@ $pageDesc = "Everyone wins! Follow @{$igHandle} and scratch your digital card fo
                                         required
                                     >
                                 </div>
+                                <small class="field-hint-warn">
+                                    ⚠️ Please enter your <strong>correct Instagram username</strong> — your scratch card will unlock &amp; stay valid only with your real username.<br>
+                                    <span lang="ml">നിങ്ങളുടെ ശരിയായ Instagram യൂസർനെയിം നൽകിയാൽ മാത്രമേ സ്ക്രാച്ച് കാർഡ് അൺലോക്ക് ആവുകയുള്ളൂ.</span>
+                                </small>
                                 <small class="field-error" data-error-for="instagram_username"></small>
                             </div>
 
