@@ -3,3 +3,5 @@ Thumbs.db
 *.log
 *.bak
 .env
+config/config.local.php
+

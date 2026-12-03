@@ -10,10 +10,14 @@ function app_config(): array
     static $config = null;
     if ($config === null) {
         $configPath = dirname(__DIR__) . '/config/config.php';
-        if (!file_exists($configPath)) {
+        $localPath  = dirname(__DIR__) . '/config/config.local.php';
+        if (file_exists($localPath)) {
+            $config = require $localPath;
+        } elseif (file_exists($configPath)) {
+            $config = require $configPath;
+        } else {
             throw new RuntimeException('Missing config/config.php. Copy config/config.sample.php to config/config.php.');
         }
-        $config = require $configPath;
         date_default_timezone_set($config['app']['timezone'] ?? 'Asia/Kolkata');
     }
     return $config;
