@@ -86,7 +86,7 @@ if ($urlToken !== '') {
 }
 
 $ogImage = $baseUrl . '/assets/img/og-image.svg';
-$pageDesc = "Everyone wins! Follow @{$igHandle} and scratch your digital card for a flat Rs. {$discountAmt} discount (valid {$validityShort}) or win 1 of {$totalGifts} {$giftName}s!";
+$pageDesc = "Everyone wins! Follow @{$igHandle} and scratch your digital card for a flat Rs. {$discountAmt} discount on product purchases only (not valid on services, {$validityShort}) or win 1 of {$totalGifts} {$giftName}s!";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -245,7 +245,8 @@ $pageDesc = "Everyone wins! Follow @{$igHandle} and scratch your digital card fo
             <section class="promise-banner" aria-label="Campaign highlights">
                 <div class="promise-icon" aria-hidden="true">✦</div>
                 <p>
-                    <strong>Everyone wins!</strong> Rs. <?= e(number_format($discountAmt)) ?> discount valid only from
+                    <strong>Everyone wins!</strong> Rs. <?= e(number_format($discountAmt)) ?> discount
+                    <strong>on product purchases only (not valid on services)</strong>, valid from
                     <strong><?= e($validityShort) ?></strong>.
                     <strong><?= e($totalGifts) ?> lucky people</strong> win a <strong><?= e($giftName) ?></strong>.
                 </p>

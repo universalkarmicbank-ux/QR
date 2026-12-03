@@ -267,11 +267,11 @@ try {
         $shareText    = "I just won a {$giftName} in the Techzo Kochi Scratch & Win! Try your luck here: {$baseUrl}";
         $validityText = 'Claim after Instagram follow verification';
     } else {
-        $headline     = "You won Rs. {$discount} off on our services!";
+        $headline     = "You won Rs. {$discount} off on product purchases!";
         $minBillNote  = $minBill > 0 ? " (Min. bill Rs. {$minBill})" : '';
-        $instructions = "Show this code at Techzo between {$validityFull}{$minBillNote}. Follow @{$igHandle} on Instagram to keep it valid.";
-        $shareText    = "I just won a Rs. {$discount} discount coupon in the Techzo Kochi Scratch & Win! Everyone wins — try yours here: {$baseUrl}";
-        $validityText = "Valid {$validityShort} only";
+        $instructions = "Applicable ONLY on purchasing products at Techzo between {$validityFull}{$minBillNote}. Not valid on services. Follow @{$igHandle} on Instagram to keep it valid.";
+        $shareText    = "I just won a Rs. {$discount} discount coupon on product purchases in the Techzo Kochi Scratch & Win! Everyone wins — try yours here: {$baseUrl}";
+        $validityText = "Valid {$validityShort} • Products only (Not valid on services)";
     }
 
     json_response([
